@@ -1,0 +1,62 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%
+/* Verifica de forma simples se existe utilizador autenticado em sessão. */
+boolean loggedIn = session.getAttribute("user_id") != null;
+
+/* Dados da sessão para identificar o utilizador no menu de conta. */
+String nomeSessao = (String) session.getAttribute("nome");
+String usernameSessao = (String) session.getAttribute("username");
+
+String contaNome = nomeSessao;
+if (contaNome == null || contaNome.trim().isEmpty()) {
+    contaNome = usernameSessao;
+}
+if (contaNome == null || contaNome.trim().isEmpty()) {
+    contaNome = "Conta";
+}
+
+%>
+<!-- Cabeçalho global do site -->
+<header class="site-header">
+    <div class="container header-row">
+        <!-- Identidade da aplicação -->
+        <div class="brand">
+            <a href="index.jsp">FelixUberShop</a>
+            <span>Mercearia Online</span>
+        </div>
+
+        <!-- Navegação principal do site -->
+        <nav class="main-nav">
+            <%-- Menu para utilizador autenticado. --%>
+            <% if (loggedIn) { %>
+                <a href="lojas.jsp">Lojas</a>
+                <a href="promocoes.jsp">Promoções</a>
+
+                <!-- Dropdown da conta com ações do utilizador -->
+                <div class="conta-dropdown" id="conta-dropdown">
+                    <button
+                        type="button"
+                        id="conta-trigger"
+                        class="conta-trigger"
+                        aria-haspopup="true"
+                        aria-controls="conta-menu"
+                    >
+                        <span class="conta-trigger-name"><%= contaNome %></span>
+                        <span class="conta-trigger-chevron" aria-hidden="true"></span>
+                    </button>
+
+                    <div class="conta-menu" id="conta-menu" role="menu" aria-labelledby="conta-trigger">
+                        <a role="menuitem" href="editar_perfil.jsp">Editar perfil</a>
+                        <a role="menuitem" href="logout.jsp" class="conta-menu-logout">Logout</a>
+                    </div>
+                </div>
+            <% } else { %>
+                <%-- Menu para visitante não autenticado. --%>
+                <a href="index.jsp">Início</a>
+                <a href="lojas.jsp">Lojas</a>
+                <a href="registo.jsp">Registo</a>
+                <a href="login.jsp">Login</a>
+            <% } %>
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,369 @@
+/* Base: reset minimo + altura total da pagina */
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+
+/* Layout global: coluna para permitir footer no fundo */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    color: #202223;
+    background: #f3f5f7;
+}
+
+/* Largura padrao de conteudo */
+.container { width: min(1100px, 92vw); margin: 0 auto; }
+
+/* Header: logo a esquerda, navegacao a direita */
+.site-header { background: linear-gradient(120deg, #0f5132, #198754); color: #fff; }
+.site-header .container.header-row {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand a { color: #fff; text-decoration: none; font-size: 1.35rem; font-weight: 700; }
+.brand span { font-size: 0.85rem; opacity: 0.9; }
+
+/* Menu encostado a direita */
+.main-nav {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    justify-content: flex-end;
+}
+.main-nav > a { color: #fff; text-decoration: none; font-weight: 600; }
+.main-nav > a:hover { text-decoration: underline; }
+
+/* Dropdown da conta quando o utilizador está autenticado */
+.conta-dropdown {
+    position: relative;
+}
+
+.conta-trigger {
+    min-width: 150px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.conta-trigger:focus-visible {
+    outline: none;
+}
+
+.conta-trigger-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+.conta-trigger:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.conta-trigger-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.conta-trigger-chevron {
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-1px);
+    transition: transform 0.2s ease;
+}
+
+.conta-dropdown:hover .conta-trigger-chevron,
+.conta-dropdown:focus-within .conta-trigger-chevron {
+    transform: rotate(-135deg) translateY(-1px);
+}
+
+.conta-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% - 1px);
+    width: min(220px, 92vw);
+    padding: 6px 0;
+    border-radius: 10px;
+    border: 1px solid #d9e2dd;
+    background: #fff;
+    box-shadow: 0 14px 32px rgba(8, 33, 23, 0.2);
+    display: none;
+    z-index: 30;
+}
+
+.conta-dropdown:hover .conta-menu,
+.conta-dropdown:focus-within .conta-menu {
+    display: block;
+}
+
+.main-nav .conta-menu a {
+    display: block;
+    padding: 11px 14px;
+    color: #062f20;
+    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    font-weight: 500;
+}
+
+.main-nav .conta-menu a:hover,
+.main-nav .conta-menu a:focus-visible {
+    background: #f3f8f5;
+    text-decoration: none;
+    outline: none;
+}
+
+.main-nav .conta-menu .conta-menu-logout {
+    margin-top: 4px;
+    border-top: 1px solid #e7ece9;
+    padding-top: 12px;
+    font-weight: 600;
+}
+
+/* Classe utilitária para labels apenas para leitores de ecrã */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Conteudo principal ocupa espaco restante */
+.page-content { flex: 1; padding: 24px 0 30px; display: grid; gap: 14px; }
+.hero, .card { background: #fff; border: 1px solid #d7dddf; border-radius: 10px; padding: 20px; }
+.hero h1, .card h2 { margin: 0 0 8px; }
+.hero p, .card p { margin: 0; line-height: 1.6; color: #53565a; }
+
+/* Blocos de destaque com cartões reutilizáveis */
+.destaque-bloco {
+    display: grid;
+    gap: 14px;
+}
+
+.secao-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.secao-topo h2 {
+    margin: 0;
+}
+
+.secao-link {
+    padding: 6px 10px;
+    border: 1px solid #b8cec0;
+    border-radius: 8px;
+    background: #f7fbf8;
+    color: #0f5132;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.secao-link:hover {
+    background: #ebf5ef;
+}
+
+.cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.cards-row--home {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scroll-snap-type: x proximity;
+}
+
+.cards-row--home .item-card {
+    flex: 0 0 min(290px, 80vw);
+    scroll-snap-align: start;
+}
+
+.item-card {
+    border: 1px solid #d8e1db;
+    border-radius: 10px;
+    background: #fdfefe;
+    padding: 14px;
+    display: grid;
+    gap: 8px;
+}
+
+.item-card h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #153728;
+}
+
+.item-card p {
+    margin: 0;
+    color: #54615b;
+    line-height: 1.45;
+}
+
+.item-meta {
+    color: #0f5132 !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.item-pill {
+    width: max-content;
+    margin: 0;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #0f5132;
+    color: #fff !important;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.promocao-card {
+    background: #f8fcf9;
+}
+
+/* Layout da página de lojas: uma loja por linha com botão no fim */
+.loja-card-btn {
+    display: none;
+}
+
+.page-lojas .cards-row {
+    grid-template-columns: 1fr;
+}
+
+.page-lojas .loja-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+}
+
+.loja-card-info {
+    display: grid;
+    gap: 6px;
+}
+
+.page-lojas .loja-card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border: 1px solid #0f5132;
+    border-radius: 8px;
+    background: #0f5132;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.page-lojas .loja-card-btn:hover {
+    background: #0b3f28;
+    border-color: #0b3f28;
+}
+
+/* Layout da página de promoções: uma promoção por linha com botão no fim */
+.promocao-card-btn {
+    display: none;
+}
+
+.page-promocoes .cards-row {
+    grid-template-columns: 1fr;
+}
+
+.page-promocoes .promocao-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+}
+
+.promocao-card-info {
+    display: grid;
+    gap: 6px;
+}
+
+.page-promocoes .promocao-card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border: 1px solid #0f5132;
+    border-radius: 8px;
+    background: #0f5132;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.page-promocoes .promocao-card-btn:hover {
+    background: #0b3f28;
+    border-color: #0b3f28;
+}
+
+/* Mensagem de erro simples para formulário de login */
+.login-error {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid #f5c2c7;
+    border-radius: 8px;
+    background: #f8d7da;
+    color: #842029;
+}
+
+/* Mensagem de sucesso simples para ações concluídas */
+.login-success {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid #badbcc;
+    border-radius: 8px;
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+/* Footer fixado no fundo quando falta conteudo */
+.site-footer { margin-top: auto; background: #111827; color: #e5e7eb; }
+.footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 18px 0 12px; }
+.footer-grid h3 { margin: 0 0 6px; font-size: 1rem; color: #fff; }
+.footer-grid p { margin: 0; line-height: 1.5; color: #c9d0d8; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 0 14px; }
+.footer-bottom p { margin: 0; color: #c9d0d8; font-size: 0.92rem; }
