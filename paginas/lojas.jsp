@@ -2,21 +2,23 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <!-- Metadados básicos da página de lojas -->
     <meta charset="UTF-8">
-    <title>FelixUberShop - Lojas</title>
-    <link rel="stylesheet" href="style.css?v=20260425f">
+    <title>FelixUberShop - Lojas e Horários</title>
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517">
 </head>
 <body class="page-lojas">
     <%@ include file="header.html" %>
 
     <main class="page-content">
         <section class="card destaque-bloco">
-            <div class="secao-topo">
-                <h2>Todas as Lojas</h2>
-            </div>
+            <div class="secao-topo"><h2>Lojas e Horários</h2></div>
             <div class="cards-row">
-                <jsp:include page="partials/lojas_cards.jsp" />
+                <article class="item-card loja-card"><div class="loja-card-info"><h3>Loja Centro</h3><p>Av. da Liberdade 120, Lisboa</p><p class="item-meta">Horário: 08:00 - 22:00</p></div></article>
+                <article class="item-card loja-card"><div class="loja-card-info"><h3>Loja Oriente</h3><p>Parque das Nações, Lisboa</p><p class="item-meta">Horário: 08:30 - 22:30</p></div></article>
+                <article class="item-card loja-card"><div class="loja-card-info"><h3>Loja Benfica</h3><p>Rua António Sérgio 45, Lisboa</p><p class="item-meta">Horário: 09:00 - 21:30</p></div></article>
+                <article class="item-card loja-card"><div class="loja-card-info"><h3>Loja Almada</h3><p>Av. 25 de Abril 18, Almada</p><p class="item-meta">Horário: 08:00 - 21:00</p></div></article>
+                <article class="item-card loja-card"><div class="loja-card-info"><h3>Loja Cascais</h3><p>Rua Frederico Arouca 70, Cascais</p><p class="item-meta">Horário: 09:00 - 22:00</p></div></article>
+                <article class="item-card loja-card"><div class="loja-card-info"><h3>Loja Oeiras</h3><p>Rua Quinta da Fonte 9, Oeiras</p><p class="item-meta">Horário: 08:30 - 21:30</p></div></article>
             </div>
         </section>
     </main>

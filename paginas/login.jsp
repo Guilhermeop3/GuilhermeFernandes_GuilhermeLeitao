@@ -12,7 +12,7 @@ boolean mostrarRegistoSucesso = "1".equals(request.getParameter("registo"));
     <meta charset="UTF-8">
     <title>FelixUberShop - Login</title>
     <!-- Folha de estilos partilhada por todo o site -->
-    <link rel="stylesheet" href="style.css?v=20260425f">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517">
 </head>
 <body>
     <%-- Inclusão do cabeçalho comum a todas as páginas --%>
@@ -34,7 +34,7 @@ boolean mostrarRegistoSucesso = "1".equals(request.getParameter("registo"));
             <% } %>
 
             <!-- Formulário enviado por POST para o ficheiro de validação -->
-            <form method="post" action="validar_login.jsp">
+            <form method="post" action="<%= request.getContextPath() %>/paginas/validar_login.jsp">
                 <p>
                     <!-- Campo para nome de utilizador -->
                     <label>Username</label><br>

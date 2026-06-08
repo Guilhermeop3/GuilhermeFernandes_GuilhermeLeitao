@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.sql.*" %>
 <%@ include file="../basedados/basedados.h" %>
+<%@ include file="funcoes.jsp" %>
 <%
 /* Esta página só aceita submissões POST vindas do formulário de registo. */
 if (!"POST".equalsIgnoreCase(request.getMethod())) {
@@ -53,15 +54,29 @@ rsExiste.close();
 psExiste.close();
 
 
-/* Insere o novo utilizador sempre com perfil CLIENTE. */
+/* Insere o novo utilizador sempre com perfil CLIENTE e password com hash. */
 PreparedStatement psInserir = conn.prepareStatement(
-        "INSERT INTO utilizadores (nome, username, password, perfil) VALUES (?, ?, ?, 'CLIENTE')"
+        "INSERT INTO utilizadores (nome, username, password_hash, perfil) VALUES (?, ?, ?, 'CLIENTE')",
+        Statement.RETURN_GENERATED_KEYS
 );
 psInserir.setString(1, nome);
 psInserir.setString(2, username);
-psInserir.setString(3, password);
+psInserir.setString(3, sha256(password));
 psInserir.executeUpdate();
 
+/* Cria a carteira do novo cliente. */
+ResultSet rsNovo = psInserir.getGeneratedKeys();
+if (rsNovo.next()) {
+    int novoId = rsNovo.getInt(1);
+    PreparedStatement psCarteira = conn.prepareStatement(
+            "INSERT INTO carteiras (utilizador_id, nome, saldo, tipo) VALUES (?, ?, 0.00, 'CLIENTE')"
+    );
+    psCarteira.setInt(1, novoId);
+    psCarteira.setString(2, "Carteira " + nome);
+    psCarteira.executeUpdate();
+    psCarteira.close();
+}
+rsNovo.close();
 
 /* Fecha recursos e redireciona para login sem autenticar automaticamente. */
 psInserir.close();

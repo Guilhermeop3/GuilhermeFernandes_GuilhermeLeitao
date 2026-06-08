@@ -17,7 +17,7 @@ boolean erroUsername = "2".equals(request.getParameter("erro"));
     <meta charset="UTF-8">
     <title>FelixUberShop - Registo</title>
     <!-- Folha de estilos partilhada por todo o site -->
-    <link rel="stylesheet" href="style.css?v=20260425f">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517">
 </head>
 <body>
     <%-- Inclusão do cabeçalho comum a todas as páginas --%>
@@ -39,7 +39,7 @@ boolean erroUsername = "2".equals(request.getParameter("erro"));
             <% } %>
 
             <!-- Formulário enviado por POST para o ficheiro de validação -->
-            <form method="post" action="validar_registo.jsp">
+            <form method="post" action="<%= request.getContextPath() %>/paginas/validar_registo.jsp">
                 <p>
                     <!-- Campo para nome completo -->
                     <label>Nome</label><br>

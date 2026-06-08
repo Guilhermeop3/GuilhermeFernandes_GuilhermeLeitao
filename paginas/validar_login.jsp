@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.sql.*" %>
 <%@ include file="../basedados/basedados.h" %>
+<%@ include file="funcoes.jsp" %>
 <%
 /* Esta página só aceita submissões POST vindas do formulário de login. */
 if (!"POST".equalsIgnoreCase(request.getMethod())) {
@@ -23,10 +24,10 @@ Connection conn = dbConnect();
 
 /* Consulta preparada para validar credenciais e prevenir SQL Injection. */
 PreparedStatement ps = conn.prepareStatement(
-        "SELECT id, nome, username, perfil FROM utilizadores WHERE username = ? AND password = ?"
+        "SELECT id, nome, username, perfil FROM utilizadores WHERE username = ? AND password_hash = ? AND ativo = TRUE"
 );
 ps.setString(1, username);
-ps.setString(2, password);
+ps.setString(2, sha256(password));
 ResultSet rs = ps.executeQuery();
 
 /* Se encontrar utilizador, grava dados na sessão e redireciona para a página inicial. */
