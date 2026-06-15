@@ -4,7 +4,12 @@
 <%@ include file="funcoes.jsp" %>
 <%
 
-/* Página inicial pública com dados da mercearia e promoções. */
+/* Página inicial com dados públicos da mercearia e promoções apenas após login. */
+String perfilPagina = (String) session.getAttribute("perfil");
+boolean utilizadorAutenticado = session.getAttribute("user_id") != null;
+boolean mostrarPublico = !utilizadorAutenticado || "CLIENTE".equals(perfilPagina);
+boolean gestorPagina = "FUNCIONARIO".equals(perfilPagina) || "ADMIN".equals(perfilPagina);
+boolean adminPagina = "ADMIN".equals(perfilPagina);
 
 Connection conn = dbConnect();
 PreparedStatement psPromos = conn.prepareStatement("SELECT titulo, descricao, destaque, data_fim FROM promocoes WHERE ativo = TRUE ORDER BY data_fim, titulo LIMIT 3");
@@ -16,12 +21,13 @@ ResultSet rsPromos = psPromos.executeQuery();
 <head>
     <meta charset="UTF-8">
     <title>FelixUberShop - Início</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260609e">
 </head>
 <body>
     <%@ include file="header.html" %>
 
     <main class="page-content">
+        <% if (mostrarPublico) { %>
         <section class="hero">
             <h1>FelixUberShop</h1>
             <p>Mercearia online com produtos frescos, encomendas pagas por carteira digital e atendimento em loja.</p>
@@ -32,13 +38,13 @@ ResultSet rsPromos = psPromos.executeQuery();
             </div>
         </section>
 
-        <% if (rsPromos.isBeforeFirst()) { %>
+        <% if (utilizadorAutenticado && rsPromos.isBeforeFirst()) { %>
         <section class="card destaque-bloco">
             <div class="secao-topo">
                 <h2>Informações e Promoções</h2>
                 <a class="secao-link" href="<%= request.getContextPath() %>/paginas/promocoes.jsp">Ver todas</a>
             </div>
-            <div class="cards-row cards-row--home">
+            <div class="cards-row">
                 <% while (rsPromos.next()) { %>
                     <article class="item-card promocao-card">
                         <div class="promocao-card-info">
@@ -58,8 +64,58 @@ ResultSet rsPromos = psPromos.executeQuery();
                 <h2>Consulta rápida</h2>
                 <a class="secao-link" href="<%= request.getContextPath() %>/paginas/produtos.jsp">Ver produtos</a>
             </div>
-            <p>Consulte produtos, preços, horários e promoções. Clientes autenticados podem gerir saldo e encomendas.</p>
+            <p>Consulte produtos, preços e horários. Clientes autenticados podem consultar promoções e gerir saldo e encomendas.</p>
         </section>
+        <% } else { %>
+            <section class="card destaque-bloco">
+                <div class="secao-topo">
+                    <h2>Área de trabalho</h2>
+                </div>
+                <p>Aceda às páginas necessárias para gestão da loja.</p>
+
+                <div class="cards-row">
+                    <article class="item-card">
+                        <h3>Encomendas</h3>
+                        <p>Consultar histórico e atualizar encomendas.</p>
+                        <a class="secao-link" href="<%= request.getContextPath() %>/paginas/encomendas.jsp">Abrir</a>
+                    </article>
+
+                    <% if (gestorPagina) { %>
+                        <article class="item-card">
+                            <h3>Carteiras</h3>
+                            <p>Gerir saldos dos clientes.</p>
+                            <a class="secao-link" href="<%= request.getContextPath() %>/paginas/gestao_carteiras.jsp">Abrir</a>
+                        </article>
+
+                        <article class="item-card">
+                            <h3>Auditoria</h3>
+                            <p>Consultar movimentos de carteira.</p>
+                            <a class="secao-link" href="<%= request.getContextPath() %>/paginas/auditoria.jsp">Abrir</a>
+                        </article>
+                    <% } %>
+
+                    <% if (adminPagina) { %>
+                        <article class="item-card">
+                            <h3>Gestão produtos</h3>
+                            <p>Criar, editar e controlar produtos.</p>
+                            <a class="secao-link" href="<%= request.getContextPath() %>/paginas/gestao_produtos.jsp">Abrir</a>
+                        </article>
+
+                        <article class="item-card">
+                            <h3>Gestão promoções</h3>
+                            <p>Criar e editar promoções.</p>
+                            <a class="secao-link" href="<%= request.getContextPath() %>/paginas/gestao_promocoes.jsp">Abrir</a>
+                        </article>
+
+                        <article class="item-card">
+                            <h3>Utilizadores</h3>
+                            <p>Gerir contas e perfis de acesso.</p>
+                            <a class="secao-link" href="<%= request.getContextPath() %>/paginas/gestao_utilizadores.jsp">Abrir</a>
+                        </article>
+                    <% } %>
+                </div>
+            </section>
+        <% } %>
     </main>
 
     <%@ include file="footer.html" %>

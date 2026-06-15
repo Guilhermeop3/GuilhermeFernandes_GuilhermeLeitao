@@ -21,24 +21,48 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
     double valor = decimal(request.getParameter("valor"), 0);
     String operacao = request.getParameter("operacao");
     if (valor > 0 && carteiraId > 0) {
-        String sinal = "ADICIONAR".equals(operacao) ? "+" : "-";
-        PreparedStatement psSaldo = conn.prepareStatement("UPDATE carteiras SET saldo = saldo " + sinal + " ? WHERE id = ? AND (saldo >= ? OR ? = 'ADICIONAR')");
-        psSaldo.setDouble(1, valor); psSaldo.setInt(2, carteiraId); psSaldo.setDouble(3, valor); psSaldo.setString(4, operacao);
-        int linhas = psSaldo.executeUpdate(); psSaldo.close();
-        if (linhas > 0) {
+        if ("ADICIONAR".equals(operacao)) {
+            PreparedStatement psSaldo = conn.prepareStatement("UPDATE carteiras SET saldo = saldo + ? WHERE id = ?");
+            psSaldo.setDouble(1, valor);
+            psSaldo.setInt(2, carteiraId);
+            psSaldo.executeUpdate();
+            psSaldo.close();
+
             PreparedStatement psAud = conn.prepareStatement(
                     "INSERT INTO auditoria_carteira (operacao, valor, carteira_origem_id, carteira_destino_id, utilizador_id, descricao) VALUES (?, ?, ?, ?, ?, ?)"
             );
-            psAud.setString(1, "GESTAO_" + operacao);
+            psAud.setString(1, "GESTAO_ADICIONAR");
             psAud.setDouble(2, valor);
-            if ("ADICIONAR".equals(operacao)) { psAud.setNull(3, Types.INTEGER); psAud.setInt(4, carteiraId); }
-            else { psAud.setInt(3, carteiraId); psAud.setNull(4, Types.INTEGER); }
+            psAud.setNull(3, Types.INTEGER);
+            psAud.setInt(4, carteiraId);
             psAud.setInt(5, userId);
             psAud.setString(6, "Operação de gestão de carteira.");
             psAud.executeUpdate(); psAud.close();
             mensagem = "Carteira atualizada.";
-        } else {
-            mensagem = "Saldo insuficiente.";
+        } else if ("RETIRAR".equals(operacao)) {
+            PreparedStatement psSaldo = conn.prepareStatement("UPDATE carteiras SET saldo = saldo - ? WHERE id = ? AND saldo >= ?");
+            psSaldo.setDouble(1, valor);
+            psSaldo.setInt(2, carteiraId);
+            psSaldo.setDouble(3, valor);
+            int linhas = psSaldo.executeUpdate();
+            psSaldo.close();
+
+            if (linhas > 0) {
+                PreparedStatement psAud = conn.prepareStatement(
+                        "INSERT INTO auditoria_carteira (operacao, valor, carteira_origem_id, carteira_destino_id, utilizador_id, descricao) VALUES (?, ?, ?, ?, ?, ?)"
+                );
+                psAud.setString(1, "GESTAO_RETIRAR");
+                psAud.setDouble(2, valor);
+                psAud.setInt(3, carteiraId);
+                psAud.setNull(4, Types.INTEGER);
+                psAud.setInt(5, userId);
+                psAud.setString(6, "Operação de gestão de carteira.");
+                psAud.executeUpdate();
+                psAud.close();
+                mensagem = "Carteira atualizada.";
+            } else {
+                mensagem = "Saldo insuficiente.";
+            }
         }
     } else {
         mensagem = "Valor inválido.";
@@ -51,7 +75,7 @@ ResultSet rs = psLista.executeQuery();
 %>
 <!DOCTYPE html>
 <html lang="pt">
-<head><meta charset="UTF-8"><title>FelixUberShop - Gestão de Carteiras</title><link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517"></head>
+<head><meta charset="UTF-8"><title>FelixUberShop - Gestão de Carteiras</title><link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260609e"></head>
 <body><%@ include file="header.html" %>
 <main class="page-content">
     <section class="card">

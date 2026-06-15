@@ -10,6 +10,7 @@ if (session.getAttribute("user_id") == null || !"ADMIN".equals(session.getAttrib
 }
 Connection conn = dbConnect();
 String mensagem = "";
+int adminId = (Integer) session.getAttribute("user_id");
 if ("POST".equalsIgnoreCase(request.getMethod())) {
     String acao = request.getParameter("acao");
     int id = inteiro(request.getParameter("id"), 0);
@@ -19,8 +20,8 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             ps.setString(1, request.getParameter("titulo")); ps.setString(2, request.getParameter("descricao")); ps.setString(3, request.getParameter("destaque")); ps.setString(4, request.getParameter("data_fim")); ps.setInt(5, id);
             ps.executeUpdate(); ps.close();
         } else {
-            PreparedStatement ps = conn.prepareStatement("INSERT INTO promocoes (titulo, descricao, destaque, data_fim) VALUES (?, ?, ?, ?)");
-            ps.setString(1, request.getParameter("titulo")); ps.setString(2, request.getParameter("descricao")); ps.setString(3, request.getParameter("destaque")); ps.setString(4, request.getParameter("data_fim"));
+            PreparedStatement ps = conn.prepareStatement("INSERT INTO promocoes (utilizador_id, titulo, descricao, destaque, data_fim) VALUES (?, ?, ?, ?, ?)");
+            ps.setInt(1, adminId); ps.setString(2, request.getParameter("titulo")); ps.setString(3, request.getParameter("descricao")); ps.setString(4, request.getParameter("destaque")); ps.setString(5, request.getParameter("data_fim"));
             ps.executeUpdate(); ps.close();
         }
         mensagem = "Promoção guardada.";
@@ -30,12 +31,16 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
         mensagem = "Estado da promoção alterado.";
     }
 }
-PreparedStatement psLista = conn.prepareStatement("SELECT * FROM promocoes ORDER BY ativo DESC, data_fim DESC, titulo");
+PreparedStatement psLista = conn.prepareStatement(
+        "SELECT p.*, u.username AS conta_username FROM promocoes p " +
+        "JOIN utilizadores u ON u.id = p.utilizador_id " +
+        "ORDER BY p.ativo DESC, p.data_fim DESC, p.titulo"
+);
 ResultSet rs = psLista.executeQuery();
 %>
 <!DOCTYPE html>
 <html lang="pt">
-<head><meta charset="UTF-8"><title>FelixUberShop - Gestão de Promoções</title><link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517"></head>
+<head><meta charset="UTF-8"><title>FelixUberShop - Gestão de Promoções</title><link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260609e"></head>
 <body><%@ include file="header.html" %>
 <main class="page-content">
     <section class="card">
@@ -51,7 +56,7 @@ ResultSet rs = psLista.executeQuery();
         </form>
     </section>
     <section class="card">
-        <div class="table-wrap"><table><thead><tr><th>Título</th><th>Destaque</th><th>Validade</th><th>Ativa</th><th>Ações</th></tr></thead><tbody>
+        <div class="table-wrap"><table><thead><tr><th>Título</th><th>Destaque</th><th>Validade</th><th>Conta</th><th>Ativa</th><th>Ações</th></tr></thead><tbody>
         <% while (rs.next()) { %>
             <tr>
                 <form method="post">
@@ -59,6 +64,7 @@ ResultSet rs = psLista.executeQuery();
                     <td><input type="text" name="titulo" value="<%= h(rs.getString("titulo")) %>" required><input type="hidden" name="descricao" value="<%= h(rs.getString("descricao")) %>"></td>
                     <td><input type="text" name="destaque" value="<%= h(rs.getString("destaque")) %>" required></td>
                     <td><input type="date" name="data_fim" value="<%= h(rs.getString("data_fim")) %>"></td>
+                    <td><%= h(rs.getString("conta_username")) %></td>
                     <td><%= rs.getBoolean("ativo") ? "Sim" : "Não" %></td>
                     <td><button type="submit">Guardar</button>
                 </form>

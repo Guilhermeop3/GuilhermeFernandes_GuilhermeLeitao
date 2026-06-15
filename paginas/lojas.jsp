@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>FelixUberShop - Lojas e Horários</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260609e">
 </head>
 <body class="page-lojas">
     <%@ include file="header.html" %>

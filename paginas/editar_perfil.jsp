@@ -64,7 +64,7 @@ rs.next();
 <head>
     <meta charset="UTF-8">
     <title>FelixUberShop - Editar Perfil</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260609e">
 </head>
 <body>
     <%@ include file="header.html" %>

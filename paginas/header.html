@@ -3,10 +3,10 @@
 /* Verifica de forma simples se existe utilizador autenticado em sessão. */
 boolean loggedIn = session.getAttribute("user_id") != null;
 
-/* Dados da sessão para identificar o utilizador no menu de conta. */
 String nomeSessao = (String) session.getAttribute("nome");
 String usernameSessao = (String) session.getAttribute("username");
 String perfilSessao = (String) session.getAttribute("perfil");
+boolean clienteSessao = "CLIENTE".equals(perfilSessao);
 boolean gestorSessao = "FUNCIONARIO".equals(perfilSessao) || "ADMIN".equals(perfilSessao);
 boolean adminSessao = "ADMIN".equals(perfilSessao);
 String paginasBase = request.getContextPath() + "/paginas/";
@@ -18,7 +18,6 @@ if (contaNome == null || contaNome.trim().isEmpty()) {
 if (contaNome == null || contaNome.trim().isEmpty()) {
     contaNome = "Conta";
 }
-
 %>
 <!-- Cabeçalho global do site -->
 <header class="site-header">
@@ -34,37 +33,34 @@ if (contaNome == null || contaNome.trim().isEmpty()) {
             <%-- Menu para utilizador autenticado. --%>
             <% if (loggedIn) { %>
                 <a href="<%= paginasBase %>index.jsp">Início</a>
-                <a href="<%= paginasBase %>lojas.jsp">Lojas</a>
-                <a href="<%= paginasBase %>produtos.jsp">Produtos</a>
-                <a href="<%= paginasBase %>promocoes.jsp">Promoções</a>
-                <a href="<%= paginasBase %>carteira.jsp">Carteira</a>
+                <% if (clienteSessao) { %>
+                    <a href="<%= paginasBase %>lojas.jsp">Lojas</a>
+                    <a href="<%= paginasBase %>produtos.jsp">Produtos</a>
+                    <a href="<%= paginasBase %>promocoes.jsp">Promoções</a>
+                <% } %>
+                <% if (clienteSessao) { %>
+                    <a href="<%= paginasBase %>carteira.jsp">Carteira</a>
+                <% } %>
                 <a href="<%= paginasBase %>encomendas.jsp">Encomendas</a>
                 <% if (gestorSessao) { %>
                     <a href="<%= paginasBase %>gestao_carteiras.jsp">Carteiras</a>
                     <a href="<%= paginasBase %>auditoria.jsp">Auditoria</a>
                 <% } %>
                 <% if (adminSessao) { %>
-                    <a href="<%= paginasBase %>gestao_produtos.jsp">Produtos Admin</a>
-                    <a href="<%= paginasBase %>gestao_promocoes.jsp">Promoções Admin</a>
+                    <a href="<%= paginasBase %>gestao_produtos.jsp">Gestão produtos</a>
+                    <a href="<%= paginasBase %>gestao_promocoes.jsp">Gestão promoções</a>
                     <a href="<%= paginasBase %>gestao_utilizadores.jsp">Utilizadores</a>
                 <% } %>
 
-                <!-- Dropdown da conta com ações do utilizador -->
-                <div class="conta-dropdown" id="conta-dropdown">
-                    <button
-                        type="button"
-                        id="conta-trigger"
-                        class="conta-trigger"
-                        aria-haspopup="true"
-                        aria-controls="conta-menu"
-                    >
+                <div class="conta-dropdown">
+                    <button type="button" class="conta-trigger">
                         <span class="conta-trigger-name"><%= contaNome %></span>
-                        <span class="conta-trigger-chevron" aria-hidden="true"></span>
+                        <span class="conta-trigger-chevron"></span>
                     </button>
 
-                    <div class="conta-menu" id="conta-menu" role="menu" aria-labelledby="conta-trigger">
-                        <a role="menuitem" href="<%= paginasBase %>editar_perfil.jsp">Editar perfil</a>
-                        <a role="menuitem" href="<%= paginasBase %>logout.jsp" class="conta-menu-logout">Logout</a>
+                    <div class="conta-menu">
+                        <a href="<%= paginasBase %>editar_perfil.jsp">Editar perfil</a>
+                        <a href="<%= paginasBase %>logout.jsp">Logout</a>
                     </div>
                 </div>
             <% } else { %>
@@ -72,7 +68,6 @@ if (contaNome == null || contaNome.trim().isEmpty()) {
                 <a href="<%= paginasBase %>index.jsp">Início</a>
                 <a href="<%= paginasBase %>lojas.jsp">Lojas</a>
                 <a href="<%= paginasBase %>produtos.jsp">Produtos</a>
-                <a href="<%= paginasBase %>promocoes.jsp">Promoções</a>
                 <a href="<%= paginasBase %>registo.jsp">Registo</a>
                 <a href="<%= paginasBase %>login.jsp">Login</a>
             <% } %>

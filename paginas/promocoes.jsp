@@ -3,7 +3,15 @@
 <%@ include file="../basedados/basedados.h" %>
 <%@ include file="funcoes.jsp" %>
 <%
-/* Página pública com promoções dinâmicas ativas. */
+/* Consulta de promoções apenas para clientes autenticados. */
+if (session.getAttribute("user_id") == null) {
+    response.sendRedirect("login.jsp");
+    return;
+}
+if (!"CLIENTE".equals(session.getAttribute("perfil"))) {
+    response.sendRedirect("index.jsp");
+    return;
+}
 Connection conn = dbConnect();
 PreparedStatement ps = conn.prepareStatement("SELECT titulo, descricao, destaque, data_fim FROM promocoes WHERE ativo = TRUE ORDER BY data_fim, titulo");
 ResultSet rs = ps.executeQuery();
@@ -13,7 +21,7 @@ ResultSet rs = ps.executeQuery();
 <head>
     <meta charset="UTF-8">
     <title>FelixUberShop - Promoções</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260609e">
 </head>
 <body class="page-promocoes">
     <%@ include file="header.html" %>
@@ -25,11 +33,11 @@ ResultSet rs = ps.executeQuery();
             <% while (rs.next()) { %>
                 <article class="item-card promocao-card">
                     <div class="promocao-card-info">
-                        <p class="item-pill"><%= h(rs.getString("destaque")) %></p>
                         <h3><%= h(rs.getString("titulo")) %></h3>
                         <p><%= h(rs.getString("descricao")) %></p>
                         <p class="item-meta">Válido até <%= h(rs.getString("data_fim")) %></p>
                     </div>
+                    <p class="item-pill"><%= h(rs.getString("destaque")) %></p>
                 </article>
             <% } %>
             </div>

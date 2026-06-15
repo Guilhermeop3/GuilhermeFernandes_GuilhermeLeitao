@@ -8,8 +8,11 @@ if (session.getAttribute("user_id") == null) {
     response.sendRedirect("login.jsp");
     return;
 }
+if (!"CLIENTE".equals(session.getAttribute("perfil"))) {
+    response.sendRedirect("index.jsp");
+    return;
+}
 int userId = (Integer) session.getAttribute("user_id");
-String perfil = (String) session.getAttribute("perfil");
 String mensagem = "";
 Connection conn = dbConnect();
 conn.setAutoCommit(false);
@@ -87,18 +90,17 @@ try {
     conn.setAutoCommit(true);
 }
 
-PreparedStatement psDados = conn.prepareStatement("SELECT id, nome, saldo FROM carteiras WHERE utilizador_id = ?");
+PreparedStatement psDados = conn.prepareStatement("SELECT saldo FROM carteiras WHERE utilizador_id = ?");
 psDados.setInt(1, userId);
 ResultSet rsDados = psDados.executeQuery();
 rsDados.next();
-int carteiraAtual = rsDados.getInt("id");
 %>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
     <title>FelixUberShop - Carteira</title>
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260609e">
 </head>
 <body>
     <%@ include file="header.html" %>
@@ -117,35 +119,6 @@ int carteiraAtual = rsDados.getInt("id");
             </form>
         </section>
 
-        <section class="card">
-            <h2>Movimentos</h2>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr><th>Data</th><th>Operação</th><th>Valor</th><th>Descrição</th></tr>
-                    </thead>
-                    <tbody>
-                    <%
-                    PreparedStatement psAud = conn.prepareStatement(
-                            "SELECT data_operacao, operacao, valor, descricao FROM auditoria_carteira " +
-                            "WHERE carteira_origem_id = ? OR carteira_destino_id = ? ORDER BY data_operacao DESC"
-                    );
-                    psAud.setInt(1, carteiraAtual);
-                    psAud.setInt(2, carteiraAtual);
-                    ResultSet rsAud = psAud.executeQuery();
-                    while (rsAud.next()) {
-                    %>
-                        <tr>
-                            <td><%= h(rsAud.getString("data_operacao")) %></td>
-                            <td><%= h(rsAud.getString("operacao")) %></td>
-                            <td><%= String.format("%.2f €", rsAud.getDouble("valor")) %></td>
-                            <td><%= h(rsAud.getString("descricao")) %></td>
-                        </tr>
-                    <% } rsAud.close(); psAud.close(); %>
-                    </tbody>
-                </table>
-            </div>
-        </section>
     </main>
 
     <%@ include file="footer.html" %>

@@ -44,13 +44,13 @@ body {
 .main-nav > a { color: #fff; text-decoration: none; font-weight: 600; }
 .main-nav > a:hover { text-decoration: underline; }
 
-/* Dropdown da conta quando o utilizador está autenticado */
+/* Menu simples da conta */
 .conta-dropdown {
     position: relative;
 }
 
 .conta-trigger {
-    min-width: 150px;
+    min-width: 140px;
     height: 34px;
     display: flex;
     align-items: center;
@@ -61,22 +61,6 @@ body {
     background: rgba(255, 255, 255, 0.14);
     color: #fff;
     cursor: pointer;
-    transition: background 0.18s ease;
-}
-
-.conta-trigger:focus-visible {
-    outline: none;
-}
-
-.conta-trigger-chevron {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-}
-
-.conta-trigger:hover {
-    background: rgba(255, 255, 255, 0.2);
 }
 
 .conta-trigger-name {
@@ -90,72 +74,41 @@ body {
 }
 
 .conta-trigger-chevron {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
-    transform: rotate(45deg) translateY(-1px);
-    transition: transform 0.2s ease;
-}
-
-.conta-dropdown:hover .conta-trigger-chevron,
-.conta-dropdown:focus-within .conta-trigger-chevron {
-    transform: rotate(-135deg) translateY(-1px);
+    transform: rotate(45deg);
 }
 
 .conta-menu {
     position: absolute;
     right: 0;
-    top: calc(100% - 1px);
-    width: min(220px, 92vw);
+    top: 100%;
+    width: 180px;
     padding: 6px 0;
-    border-radius: 10px;
     border: 1px solid #d9e2dd;
+    border-radius: 8px;
     background: #fff;
-    box-shadow: 0 14px 32px rgba(8, 33, 23, 0.2);
     display: none;
-    z-index: 30;
+    z-index: 20;
 }
 
-.conta-dropdown:hover .conta-menu,
-.conta-dropdown:focus-within .conta-menu {
+.conta-dropdown:hover .conta-menu {
     display: block;
 }
 
 .main-nav .conta-menu a {
     display: block;
-    padding: 11px 14px;
+    padding: 10px 12px;
     color: #062f20;
     text-decoration: none;
-    font-size: 0.95rem;
-    line-height: 1.35;
+    font-size: 0.92rem;
     font-weight: 500;
 }
 
-.main-nav .conta-menu a:hover,
-.main-nav .conta-menu a:focus-visible {
+.main-nav .conta-menu a:hover {
     background: #f3f8f5;
-    text-decoration: none;
-    outline: none;
-}
-
-.main-nav .conta-menu .conta-menu-logout {
-    margin-top: 4px;
-    border-top: 1px solid #e7ece9;
-    padding-top: 12px;
-    font-weight: 600;
-}
-
-/* Classe utilitária para labels apenas para leitores de ecrã */
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    border: 0;
 }
 
 /* Conteudo principal ocupa espaco restante */
@@ -187,6 +140,7 @@ body {
 .destaque-bloco {
     display: grid;
     gap: 14px;
+    align-content: start;
 }
 
 .secao-topo {
@@ -219,19 +173,6 @@ body {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
-}
-
-.cards-row--home {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scroll-snap-type: x proximity;
-}
-
-.cards-row--home .item-card {
-    flex: 0 0 min(290px, 80vw);
-    scroll-snap-align: start;
 }
 
 .item-card {
@@ -277,11 +218,6 @@ body {
     background: #f8fcf9;
 }
 
-/* Layout da página de lojas: uma loja por linha com botão no fim */
-.loja-card-btn {
-    display: none;
-}
-
 .page-lojas .cards-row {
     grid-template-columns: 1fr;
 }
@@ -298,31 +234,6 @@ body {
     gap: 6px;
 }
 
-.page-lojas .loja-card-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 12px;
-    border: 1px solid #0f5132;
-    border-radius: 8px;
-    background: #0f5132;
-    color: #fff;
-    text-decoration: none;
-    font-size: 0.86rem;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.page-lojas .loja-card-btn:hover {
-    background: #0b3f28;
-    border-color: #0b3f28;
-}
-
-/* Layout da página de promoções: uma promoção por linha com botão no fim */
-.promocao-card-btn {
-    display: none;
-}
-
 .page-promocoes .cards-row {
     grid-template-columns: 1fr;
 }
@@ -337,26 +248,6 @@ body {
 .promocao-card-info {
     display: grid;
     gap: 6px;
-}
-
-.page-promocoes .promocao-card-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 12px;
-    border: 1px solid #0f5132;
-    border-radius: 8px;
-    background: #0f5132;
-    color: #fff;
-    text-decoration: none;
-    font-size: 0.86rem;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.page-promocoes .promocao-card-btn:hover {
-    background: #0b3f28;
-    border-color: #0b3f28;
 }
 
 /* Mensagem de erro simples para formulário de login */
@@ -377,6 +268,10 @@ body {
     border-radius: 8px;
     background: #d1e7dd;
     color: #0f5132;
+}
+
+.form-auth p:last-child {
+    margin-top: 18px;
 }
 
 /* Formulários e tabelas de gestão */
@@ -404,6 +299,15 @@ body {
     align-items: end;
 }
 
+.produtos-actions {
+    margin-top: 12px;
+}
+
+.col-check {
+    width: 38px;
+    text-align: center;
+}
+
 input,
 select,
 button {
@@ -412,6 +316,13 @@ button {
     border: 1px solid #cfd8d3;
     padding: 7px 9px;
     font: inherit;
+}
+
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    padding: 0;
 }
 
 button {

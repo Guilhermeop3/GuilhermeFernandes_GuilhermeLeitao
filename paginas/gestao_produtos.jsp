@@ -44,7 +44,7 @@ ResultSet rs = psLista.executeQuery();
 %>
 <!DOCTYPE html>
 <html lang="pt">
-<head><meta charset="UTF-8"><title>FelixUberShop - Gestão de Produtos</title><link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517"></head>
+<head><meta charset="UTF-8"><title>FelixUberShop - Gestão de Produtos</title><link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260609e"></head>
 <body>
 <%@ include file="header.html" %>
 <main class="page-content">

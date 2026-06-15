@@ -32,7 +32,7 @@ ResultSet rs = ps.executeQuery();
 %>
 <!DOCTYPE html>
 <html lang="pt">
-<head><meta charset="UTF-8"><title>FelixUberShop - Auditoria</title><link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260517"></head>
+<head><meta charset="UTF-8"><title>FelixUberShop - Auditoria</title><link rel="stylesheet" href="<%= request.getContextPath() %>/paginas/style.css?v=20260609e"></head>
 <body><%@ include file="header.html" %>
 <main class="page-content">
     <section class="card">

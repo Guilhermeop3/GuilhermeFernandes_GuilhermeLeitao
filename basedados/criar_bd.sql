@@ -1,10 +1,10 @@
 -- Cria a base de dados do projeto, caso ainda não exista.
 CREATE DATABASE IF NOT EXISTS felixubershop DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- Seleciona a base de dados para executar os comandos seguintes.
+-- Seleciona a base de dados
 USE felixubershop;
 
--- Remove tabelas pela ordem inversa das dependências.
+-- Remove tabelas 
 DROP TABLE IF EXISTS encomenda_linhas;
 DROP TABLE IF EXISTS encomendas;
 DROP TABLE IF EXISTS auditoria_carteira;
@@ -38,7 +38,7 @@ CREATE TABLE carteiras (
     FOREIGN KEY (utilizador_id) REFERENCES utilizadores(id)
 );
 
--- Produtos disponíveis para consulta e encomenda.
+-- Produtos disponíveis para encomenda.
 CREATE TABLE produtos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -52,11 +52,13 @@ CREATE TABLE produtos (
 -- Informações e promoções dinâmicas geridas por administradores.
 CREATE TABLE promocoes (
     id INT AUTO_INCREMENT PRIMARY KEY,
+    utilizador_id INT NOT NULL,
     titulo VARCHAR(100) NOT NULL,
     descricao VARCHAR(255) NOT NULL,
     destaque VARCHAR(30) NOT NULL,
     data_fim DATE NULL,
-    ativo BOOLEAN NOT NULL DEFAULT TRUE
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    FOREIGN KEY (utilizador_id) REFERENCES utilizadores(id)
 );
 
 -- Cabeçalho de cada encomenda.
@@ -100,6 +102,7 @@ CREATE TABLE auditoria_carteira (
 );
 
 -- Utilizadores obrigatórios: password é o SHA-256 da password indicada no enunciado.
+-- Username e password iguais para testes
 INSERT INTO utilizadores (id, nome, username, password_hash, perfil, email, telefone, morada) VALUES
 (1, 'Cliente', 'cliente', 'a60b85d409a01d46023f90741e01b79543a3cb1ba048eaefbe5d7a63638043bf', 'CLIENTE', 'cliente@felixubershop.pt', '910000001', 'Rua do Cliente 1'),
 (2, 'Funcionario', 'funcionario', '24d96a103e8552cb162117e5b94b1ead596b9c0a94f73bc47f7d244d279cacf2', 'FUNCIONARIO', 'funcionario@felixubershop.pt', '910000002', 'Rua do Funcionario 2'),
@@ -123,10 +126,10 @@ INSERT INTO produtos (nome, categoria, descricao, preco, stock) VALUES
 ('Salmão Posta 500g', 'Peixaria', 'Postas de salmão fresco para grelhar.', 7.95, 18),
 ('Detergente Roupa 40 doses', 'Casa', 'Detergente líquido para roupa.', 8.90, 30);
 
-INSERT INTO promocoes (titulo, descricao, destaque, data_fim, ativo) VALUES
-('Fresh Week', 'Desconto imediato em frutas e legumes selecionados.', '-20%', '2026-06-15', TRUE),
-('Snacks e Bebidas', 'Leva 2 e paga 1 em artigos de conveniência selecionados.', '2x1', '2026-06-20', TRUE),
-('Higiene e Casa', 'Campanha especial em detergentes e produtos de limpeza.', '-25%', '2026-06-30', TRUE);
+INSERT INTO promocoes (utilizador_id, titulo, descricao, destaque, data_fim, ativo) VALUES
+(3, 'Fresh Week', 'Desconto imediato em frutas e legumes selecionados.', '-20%', '2026-06-15', TRUE),
+(3, 'Snacks e Bebidas', 'Leva 2 e paga 1 em artigos de conveniência selecionados.', '2x1', '2026-06-20', TRUE),
+(3, 'Higiene e Casa', 'Campanha especial em detergentes e produtos de limpeza.', '-25%', '2026-06-30', TRUE);
 
 INSERT INTO auditoria_carteira (operacao, valor, carteira_origem_id, carteira_destino_id, utilizador_id, descricao) VALUES
-('SALDO_INICIAL', 75.00, NULL, 1, 1, 'Saldo inicial do cliente de demonstração.');
+('CARREGAMENTO', 75.00, NULL, 1, 1, 'Saldo inicial do cliente de demonstração.');
